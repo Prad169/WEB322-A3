@@ -1,0 +1,57 @@
+<html data-theme="dim">
+    <head>
+        <title><%= project.title %></title>
+        <link rel="stylesheet" href="/css/main.css">
+    </head>
+    <body class="bg-gray-900">
+        <%- include('partials/navbar') %>
+
+        <div class="container mx-auto px-4 mt-8">
+            <div class="hero bg-gray-800 rounded-lg p-8 shadow-lg text-center text-gray-200">
+                <h1 class="text-4xl font-bold mb-3"><%= project.title %></h1>
+                <p class="text-lg">Below, you will find detailed information about the project: <span class="font-semibold"><%= project.title %></span></p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8 mt-6 items-start">
+            <div>
+                <img class="w-full rounded-lg mb-4" src="<%= project.feature_img_url %>" alt="<%= project.title %>">
+            </div>
+
+            <div class="flex flex-col justify-center text-center text-gray-500">
+                <div class="mb-4"><p><%= project.intro_short %></p></div>
+
+                <div class="mb-4">
+                    <h2 class="text-xl font-bold mb-2">Impact</h2>
+                    <p><%= project.impact %></p>
+                </div>
+
+                <div class="flex justify-center mt-4">
+                    <a class="btn bg-green-600 hover:bg-green-700 text-gray-300 px-4 py-2 rounded-lg w-fit" href="<%= project.original_source_url %>" target="_blank">More Information</a>
+                </div>
+
+                <div class="flex justify-center mt-6">
+                    <% if (session && session.user) { %>
+                        <a href="/solutions/editProject/<%= project.id %>" class="btn bg-white hover:bg-gray-400 text-black px-3 py-2 rounded-lg">Edit Project</a>
+                    <% } %>
+                </div>
+
+                <blockquote id="quoteBox" class="italic bg-base-300 p-4 rounded-lg mb-6">Loading inspiring quote...</blockquote>
+
+                <a class="btn bg-green-600 hover:bg-green-700 text-gray-300 px-4 py-2 rounded-lg w-fit" href="#" onclick="history.back(); return false;">Return</a>
+            </div>
+        </div>
+
+        <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            fetch("https://dummyjson.com/quotes/random")
+                .then(res => res.json())
+                .then(data => {
+                    document.getElementById("quoteBox").innerHTML = `"${data.quote}" — ${data.author}`;
+                })
+                .catch(() => {
+                    document.getElementById("quoteBox").innerHTML = "Inspiration unavailable";
+                });
+        });
+        </script>
+    </body>
+</html>
